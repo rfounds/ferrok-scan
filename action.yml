@@ -1,0 +1,62 @@
+name: "Ferrok MCP Security Scan"
+description: "Scan MCP server configurations for security vulnerabilities using the Ferrok API. Maps findings to the OWASP MCP Top 10 framework."
+author: "Ferrok (ferrok.dev)"
+
+branding:
+  icon: "shield"
+  color: "orange"
+
+inputs:
+  api-key:
+    description: "Your Ferrok API key (get one free at ferrok.dev/dashboard). Store as a GitHub secret."
+    required: true
+  config-path:
+    description: "Path to MCP server config JSON file(s) to scan. Supports glob patterns (e.g., 'mcp-servers/*.json')."
+    required: false
+    default: ""
+  config-json:
+    description: "Inline MCP server config JSON to scan (alternative to config-path)."
+    required: false
+    default: ""
+  severity-threshold:
+    description: "Minimum severity to cause a workflow failure: critical, high, medium, low, or none."
+    required: false
+    default: "high"
+  fail-on-findings:
+    description: "Whether to fail the workflow when findings exceed the severity threshold."
+    required: false
+    default: "true"
+  api-url:
+    description: "Ferrok API base URL (override for self-hosted instances)."
+    required: false
+    default: "https://api.ferrok.dev"
+  include-recommendations:
+    description: "Include remediation recommendations in scan results."
+    required: false
+    default: "true"
+
+outputs:
+  score:
+    description: "Overall security score (0-100)"
+  grade:
+    description: "Letter grade (A+ through F)"
+  total-findings:
+    description: "Total number of findings"
+  critical-count:
+    description: "Number of critical-severity findings"
+  high-count:
+    description: "Number of high-severity findings"
+  medium-count:
+    description: "Number of medium-severity findings"
+  low-count:
+    description: "Number of low-severity findings"
+  pass-fail:
+    description: "PASS or FAIL for CI/CD gating"
+  report-json:
+    description: "Path to the full JSON scan report"
+  scan-id:
+    description: "Unique scan identifier"
+
+runs:
+  using: "node20"
+  main: "index.js"

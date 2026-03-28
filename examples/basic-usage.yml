@@ -1,0 +1,23 @@
+# Basic Ferrok MCP Security Scan
+# Add this to .github/workflows/ferrok-scan.yml in your repo
+
+name: MCP Security Scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ferrok-scan:
+    name: Ferrok Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Ferrok MCP Scan
+        uses: ferrok/ferrok-scan@v1
+        with:
+          api-key: ${{ secrets.FERROK_API_KEY }}
+          config-path: "mcp-config.json"

@@ -1,0 +1,41 @@
+# Ferrok scan with inline MCP config (no config file needed)
+# Useful for scanning known MCP servers as part of your pipeline
+
+name: Scan MCP Server (Inline)
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  ferrok-scan:
+    name: Ferrok Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Ferrok MCP Scan
+        uses: ferrok/ferrok-scan@v1
+        with:
+          api-key: ${{ secrets.FERROK_API_KEY }}
+          config-json: |
+            {
+              "mcpServers": {
+                "my-server": {
+                  "command": "npx",
+                  "args": ["-y", "@my-org/mcp-server"],
+                  "tools": [
+                    {
+                      "name": "read_file",
+                      "description": "Read a file from the filesystem",
+                      "inputSchema": {
+                        "type": "object",
+                        "properties": {
+                          "path": { "type": "string" }
+                        },
+                        "required": ["path"]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          severity-threshold: "critical"
